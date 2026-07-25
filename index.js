@@ -394,7 +394,7 @@ let fun = function (a, b) {
   return a + b;
 };
 console.log(fun(10, 10));
-// arrow function
+// arrow function means a function without a name, it is also called anonymous function
 let arrowFun = (a, b) => {
   return a + b;
 };
@@ -985,7 +985,7 @@ for (i = 0; i < ar.length; i++) {
     console.log(ar[i][j]);
   }
 }
-*/
+
 // multi dimensional array
 let ar = [
   [
@@ -1007,3 +1007,162 @@ for (i = 0; i < ar.length; i++) {
     }
   }
 }
+\
+// day 29 
+let ar1 = [10, 20, 30, 40, 50];
+console.log(ar1);
+// spread operator - to spread the elements of an array into individual elements
+let ar2 = [...ar1];
+ar1.push(60);
+console.log(ar1);
+console.log(ar2); 
+// slice method - to create a new array by extracting a portion of an existing array
+
+let ar1 = [[10, 20], [30, 40]];
+console.log(ar1);
+let ar2 = ar1.slice();
+console.log(ar2);
+ar1[1].push(50);
+console.log(ar1);
+console.log(ar2);
+// deep copy - to create a new array by copying the elements of an existing array and its nested arrays
+let ar1 = [[10, 20], [30, 40]];
+console.log(ar1);
+let ar2 = structuredClone(ar1);
+console.log(ar2);
+ar1[1].push(50);
+console.log(ar1);
+console.log(ar2);
+
+//shallow copy
+let ar1 =[ {name: "Anu"},{name: "Moyin"}];
+console.log(ar1);
+let ar2 = ar1.slice();
+ar1[1].name= "Kilani";
+// deep copy
+let ar1= [{name;"anu"}, {name: "moyin"}];
+console.log(ar1);
+let ar2 = structuredClone(ar1);
+ar1[1].name= "kilani";
+
+// day 30 string
+let s1 = "Hello World";
+let s2 ='Anu';
+let s3 = `Hi, ${s1}`;
+console.log(s3);
+
+// day 31
+let s1 = "java";
+let s2 = "script";
+let s3 = s1 + s2;
+s1.concat(s2); // concatenates s1 and s2 and returns a new string
+console.log(s3);
+
+//immutable - cannot be changed, can only create a new string
+let s1 = "cat";
+console.log(s1);
+let s2 = "b" + s1.slice(1); // creates a new string by replacing the first character of s1 with "b"
+console.log(s2);
+
+//day 32
+let userInput = "anu | Kilani@gmail.com | Javascript developer and cofee Enthuasiast. I love Javascript! "  ;
+let parts = userInput.split("|"); // splits the string into an array of substrings using "|" as the separator
+console.log(parts);
+let name = parts[0].trim(); // removes whitespace from both ends of the string
+console.log(name);
+let email = parts[1].trim();
+console.log(email);
+let bio = parts[2].trim();
+console.log(bio); 
+let s1 = bio.includes("Javascript")// checks if the string "Javascript" is present in the bio string and returns true or false
+let s2 = bio.indexOf("Javascript") // returns the index of the first occurrence of the string "Javascript" in the bio string, or -1 if not found
+let s3 = bio.lastIndexOf("Javascript") // returns the index of the last occurrence of the string "Javascript" in the bio string, or -1 if not found
+let s4 = bio.replace("Javascript", "JS") // replaces the first occurrence of the string "Javascript" with "JS" in the bio string and returns a new string
+let s5 = bio.replaceAll("Javascript", "JS") // replaces all occurrences of the string "Javascript" with "JS" in the bio string and returns a new string
+let s6 = bio.slice(0, bio.indexOf("and")).trim(); // extracts a portion of the bio string from index 0 to the index of the first occurrence of the string "and", and removes whitespace from both ends of the resulting string
+
+// day 33 //synchronous means that the code is executed in a sequential manner, one after the other, and each task must complete before the next one starts. This can lead to blocking behavior, where a long-running task can prevent other tasks from executing. In contrast, asynchronous programming allows tasks to run concurrently, enabling non-blocking behavior and improving performance.
+function task1() {
+  console.log("Task 1 is starting");
+  let start = Date.now();// returns the number of milliseconds elapsed since January 1, 1970
+  let delay = 5000; // 5 seconds
+  let end = start + delay;
+  console.log("Task 1 is running");
+  while (Date.now() < end) {
+  
+  }
+  console.log("Task 1 is completed");
+}
+
+function task2() {
+  console.log("Task 2 is starting");
+  let start = Date.now();// returns the number of milliseconds elapsed since January 1, 1970
+  let delay = 3000; // 3 seconds
+  let end = start + delay;
+  console.log("Task 2 is running");
+  while (Date.now() < end) {
+  
+  }
+  console.log("Task 2 is completed");
+}
+
+function task3() {
+  console.log("Task 3 is starting");
+  let start = Date.now();// returns the number of milliseconds elapsed since January 1, 1970
+  let delay = 9000; // 9 seconds
+  let end = start + delay;
+  console.log("Task 3 is running");
+  while (Date.now() < end) {
+  
+  }
+  console.log("Task 3 is completed");
+}
+task1();
+task2();
+task3();
+
+// day 34 //asynchronous programming means that the code is executed in a non-sequential manner, allowing tasks to run concurrently and enabling non-blocking behavior. This can improve performance and responsiveness, as long-running tasks do not prevent other tasks from executing. In contrast, synchronous programming executes tasks sequentially, which can lead to blocking behavior and reduced performance.
+function fun1() {
+  console.log("fun1 is starting");
+  console.log("fun1 is completed");
+}
+function fun2() {
+  console.log("fun2 is starting");
+  let start = Date.now();// returns the number of milliseconds elapsed since January 1, 1970
+  let delay = 5000; // 5 seconds
+  let end = start + delay;
+  while (Date.now() < end) {
+
+  }
+  console.log("fun2 is running");
+  console.log("fun2 is completed");
+}
+function fun3() {
+  console.log("fun3 is starting");
+  let start = Date.now();// returns the number of milliseconds elapsed since January 1, 1970
+  let delay = 5000; // 5 seconds
+  let end = start + delay;
+  while (Date.now() < end) {
+
+  }
+  console.log("fun3 is completed");
+}
+function fun4() {
+  console.log("fun4 is starting");
+  console.log("fun4 is completed");
+}
+fun1();
+setTimeout(fun2, 5000);// setTimeout() is a built-in JavaScript function that allows you to schedule a function to be executed after a specified delay in milliseconds. In this case, fun2 will be executed after 5000 milliseconds, which means it will be executed as soon as possible after the current call stack is cleared.
+setTimeout(fun3, 2000);// setTimeout() is a built-in JavaScript function that allows you to schedule a function to be executed after a specified delay in milliseconds. In this case, fun3 will be executed after 2000 milliseconds, which means it will be executed as soon as possible after the current call stack is cleared.
+fun4();
+
+// how to end setinterval using setTimeout
+function fun()
+{
+  console.log("Fetching data...");
+}
+let intervalId = setInterval(fun, 2000); // setInterval() is a built-in JavaScript function that allows you to schedule a function to be executed repeatedly at a specified interval in milliseconds. In this case, fun will be executed every 2000 milliseconds (2 seconds), which means it will be executed as soon as possible after the current call stack is cleared.
+setTimeout(( ) => 
+  clearInterval(intervalId)
+, 10000); 
+*/
