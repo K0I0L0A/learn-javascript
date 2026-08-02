@@ -1165,4 +1165,239 @@ let intervalId = setInterval(fun, 2000); // setInterval() is a built-in JavaScri
 setTimeout(( ) => 
   clearInterval(intervalId)
 , 10000); 
+
+//day 35
+function loadDashboard(id, callback) {
+  let error; 
+
+   setTimeout(() => {
+    if(error) {
+        return callback(error); 
+    }
+    console.log("fetching user data ...");
+
+    setTimeout(() => {
+      if(error) {
+        return callback(error); 
+    }
+      console.log("fetching user friends list ...");
+
+      setTimeout(() => {
+        if(error) {
+        return callback(error); 
+    }
+        console.log("fetching user posts ...");
+
+        setTimeout(() => {
+          if(error) {
+        return callback(error); 
+    }
+          console.log("fetching user comments ...");
+        },2000);
+      },2000);
+    },2000);
+   },2000);
+}
+function errorHandler(error) {
+  console.log("Error occured");
+} 
+loadDashboard("101", errorHandler);
+
+// promises - a promise is an object that represents the eventual completion (or failure) of an asynchronous operation and its resulting value. A promise can be in one of three states: pending, fulfilled, or rejected. When a promise is fulfilled, it means that the asynchronous operation has completed successfully and the resulting value is available. When a promise is rejected, it means that the asynchronous operation has failed and an error message is available. Promises provide a way to handle asynchronous operations in a more structured and readable way, allowing developers to write cleaner and more maintainable code.
+let prm = new Promise(
+(resolve, reject) => {
+  console.log("Promise is created");
+  resolve("Promise is fulfilled");
+  reject("Promise is rejected");
+});
+// then() method is used to handle the fulfilled state of the promise, and catch() method is used to handle the rejected state of the promise.
+prm.then((result) => {
+  console.log(result);
+})
+prm.catch((result) => {
+  console.log(result);
+});
+// another way of writing it
+prm
+.then()
+.catch();
+
+// day 36
+// const meaning that the value of the variable cannot be changed, but the contents of the object can be changed.
+const prm = new Promise(
+  function executor(resolve, reject) {
+    console.log("water is boiling");
+    setTimeout(
+      () => {
+          console.log("water is boiled");
+          resolve();
+      },
+      3000);
+  }
+);
+prm.then(
+  () => {
+    console.log("promise is fulfilled");
+  }
+)
+.catch(
+  () => {
+    console.log("promise is unfulfilled");
+  }
+); 
+setTimeout(() => {console.log("Macro task");},4000);
+
+// promise chaining - a technique for handling multiple asynchronous operations in a sequential manner, where the output of one operation is passed as input to the next operation. This is achieved by returning a new promise from the then() method of the previous promise, allowing for a chain of promises to be created. Each promise in the chain can handle its own success or failure, and the final result can be obtained by attaching a then() method to the last promise in the chain.
+function step1() 
+{
+      return new Promise( 
+        (resolve, reject) => {
+          console.log("step 1 is started");
+          setTimeout(() => {
+            console.log("step 1 is completed");
+            resolve();
+          }, 3000);
+        }
+      )
+}
+
+function step2()
+{
+      return new Promise(
+        (resolve, reject) => {
+          console.log("step 2 is started");
+          setTimeout(() => {
+            console.log("step 2 is completed");
+            resolve();
+          }, 4000);
+        }
+      )
+}
+
+function step3() 
+{
+      return new Promise(
+        (resolve, reject) => {
+          console.log("step 3 is started");
+          setTimeout(() => {
+            console.log("step 3 is completed");
+            resolve();
+          }, 2000);
+        }
+      )
+}
+function step4()
+{
+      return new Promise(     
+    (resolve, reject) => {
+          console.log("step 4 is started"); 
+          setTimeout(() => {
+            console.log("step 4 is completed");
+            resolve();
+          }, 1000);
+        }
+      )
+}
+step1()
+.then(step2)
+.then(step3)
+.then(step4)
+.then(() => {
+  console.log("All steps are completed");
+})
+.catch(() => {
+  console.log("Error occured");
+});
+
+// day 37 // async await - a way to write asynchronous code in a synchronous manner, making it easier to read and understand. The async keyword is used to declare a function as asynchronous, and the await keyword is used to pause the execution of the function until a promise is resolved or rejected. This allows for a more linear flow of code, as if it were synchronous, while still allowing for non-blocking behavior. Async/await is built on top of promises and provides a cleaner syntax for handling asynchronous operations.
+function exmp()
+{
+    return new Promise(
+        (resolve, reject) => { 
+            setTimeout(() => {
+                console.log("promise is fulfilled");
+                resolve();
+            }, 3000 );
+        }
+    );
+}
+
+async function run()
+{
+    await exmp();
+    console.log("Promise fulfilled");
+}
+run();
+
+
+// if it failed
+function exmp()
+{
+    return new Promise(
+        (resolve, reject) => { 
+            setTimeout(() => {
+                console.log("promise is completed");
+                reject();
+            }, 3000 );
+        }
+    );
+}
+
+async function run()
+{
+    try {
+        await exmp();
+        console.log("Promise fulfilled");
+    }
+    catch (error)
+    {
+        console.log("Promise rejected");
+    }
+}
+run();
+
+// day 38 //json - JavaScript Object Notation, a lightweight data interchange format that is easy for humans to read and write, and easy for machines to parse and generate. JSON is often used to transmit data between a server and a web application as text, and it is based on a subset of the JavaScript programming language. JSON data is represented as key-value pairs, where the keys are strings and the values can be strings, numbers, booleans, arrays, or other JSON objects. JSON is widely used in web development for APIs, configuration files, and data storage.
+const sampleWeatherDataString = "{\"location\": {\"city\": \"New York\", \"country\": \"USA\"}, \"current\": {\"temp\": 25, \"icon\": \"sun\"}, \"daily\": [{\"day\": \"Today\", \"condition\": \"Clear\"}, {\"day\": \"Tomorrow\", \"condition\": \"cloudy\"}]}";
+const parseData = JSON.parse(sampleWeatherDataString);
+console.log(parseData);
+console.log(parseData.daily[0].day);
+
+const response = {
+  success: true,
+  message: "Data fetched successfully",
+};
+
+const jsonResponse = JSON.stringify(response); // converts the JavaScript object into a JSON string
+console.log(jsonResponse);
+
+//day 40
+fetch("https://catfact.ninja/fact")
+ .then((response) => response.text())// converts the response into a text format
+ .then(txt => {
+  console.log(txt);
+  console.log(JSON.parse(txt));// converts the text into a JavaScript object
+ })
+ .catch(() => console.log("Error occured"));
+
+ fetch("https://catfact.ninja/fact")
+  .then((response) => response.JSON())// converts the response into a JSON format
+  .then(txt =>console.log(txt))
+  .catch(() => console.log("Error occured"));
+// using async await
+
+async function getCatFact() 
+{
+  const data = await fetch("https://catfact.ninja/fact");
+  //console.log(data);
+  const txt = await data.json();
+  console.log(txt);
+}
+getCatFact();
 */
+// day 41
+async function getData() {
+let data = await fetch("https://api.restful-api.dev/objects", { method: "POST" });
+let txt = await data.json();
+console.log(txt);
+}
+getData();
